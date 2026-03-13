@@ -4,6 +4,13 @@ let btnCadastrar = document.getElementById("btnCadastrar");
 
 btnCadastrar.addEventListener("click", () => {
 
-    alert(`Olá  ${nomeCliente.value}`);
+    if(nomeCliente.value == ""){
+        alert("Insira um texto válido")
+    }
+
+    if(nomeCliente.value){
+
+        alert(`Olá  ${nomeCliente.value}`);
+    }
 
 })
