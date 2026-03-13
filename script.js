@@ -1,8 +1,8 @@
 let itemLista = document.getElementById("itemLista")
-let btnAdicionarTarefa = document.getElementById("btnAdicionarTarefa")
-let lista = document.getElementById("lista")
+let btnAdicionar = document.getElementById("btnAdicionar")
+let listaTarefas = document.getElementById("listaTarefas")
 
-btnAdicionarTarefa.addEventListener("click", ()=>{
+btnAdicionar.addEventListener("click", ()=>{
 
     const itemText = itemLista.value
 
@@ -15,7 +15,7 @@ btnAdicionarTarefa.addEventListener("click", ()=>{
         novoItem.className = 'list-group-item'
         novoItem.textContent = itemText;
     
-        lista.appendChild(novoItem);
+        listaTarefas.appendChild(novoItem);
         itemLista.value = "";
     }
 
