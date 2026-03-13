@@ -1,15 +1,15 @@
-let inputTarefa = document.getElementById("inputTarefa")
-let btnAdicionar = document.getElementById("btnAdicionar")
-let listaTarefas = document.getElementById("listaTarefas")
-let mensagem = document.getElementById("mensagem");
+const inputTarefa = document.getElementById("inputTarefa")
+const btnAdicionar = document.getElementById("btnAdicionar")
+const listaTarefas = document.getElementById("listaTarefas")
+const mensagem = document.getElementById("mensagem");
 
 
 
 btnAdicionar.addEventListener("click", () => {
 
-    const itemText = inputTarefa.value
+    const itemText = inputTarefa.value.trim();
 
-    if (itemText == "") {
+    if (itemText === "") {
 
 
         mensagem.innerText = `Insira uma tarefa no campo!`;
@@ -21,20 +21,32 @@ btnAdicionar.addEventListener("click", () => {
         const novoItem = document.createElement('li');
         novoItem.className = ' list-group-item d-flex justify-content-between align-items-center'
 
-        const tarefa = document.createElement('tarefa');
-        tarefa.textContent = itemText;
-
         const btnRemoverTarefa = document.createElement('button')
         btnRemoverTarefa.type = 'button';
         btnRemoverTarefa.className = 'btn btn-sm btn-danger';
         btnRemoverTarefa.textContent = 'REMOVER'
 
-        btnRemoverTarefa.addEventListener('click', () => {
-            listaTarefas.removeChild(novoItem)
+        const btnConcluido = document.createElement('input')
+        btnConcluido.type = 'checkbox'
+        btnConcluido.className = 'form-check-input me-2'
 
+        const tarefaTexto = document.createElement('span');
+        tarefaTexto.textContent = itemText
+
+        btnConcluido.addEventListener('change', () => {
+            if (btnConcluido.checked) {
+                tarefaTexto.classList.add('completed');
+            } else {
+                tarefaTexto.classList.remove('completed')
+            }
         })
 
-        novoItem.appendChild(tarefa);
+        btnRemoverTarefa.addEventListener('click', () => {
+        listaTarefas.removeChild(novoItem)
+        })
+
+        novoItem.appendChild(btnConcluido)
+        novoItem.appendChild(tarefaTexto);
         novoItem.appendChild(btnRemoverTarefa);
         listaTarefas.appendChild(novoItem)
 
