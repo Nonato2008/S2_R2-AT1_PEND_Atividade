@@ -11,36 +11,24 @@
 
 </head>
 
-<body>
+<body class="bg-secondary-subtle">
 
-    <h1 id="tituloSite" class="text-center mb-4 bg-secondary">
-        Alterar Texto Gratuito
+    <h1 id="tituloSite" class="text-center mb-4 bg-secondary fw-bold">
+        TASK LIST
     </h1>
 
-    <div class="col-sm-4 container d-flex justify-content-center align-items-center ">
-        <div class="card">
-            <div class="card-body p-2">
-
-                <p id="textoAlterar" class="card-title text-center fw-bold">
-                    Não gostou deste texto?
-                </p>
-
-                <div class="d-flex justify-content-center p-4">
-
-                    <button id="btnAlterar" class="btn btn-danger">
-                        Este Será Melhor
-                    </button>
-
-                    <button id="btnReset" class="btn btn-secondary ms-2">
-                        Resetar
-                    </button>
-
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <input type="text" id="itemLista" class="form-control" placeholder="O QUE TEREMOS PARA FAZER HOJE?😗">
+                    <button id="btnAdicionarTarefa" class="btn btn-info" style="color:aliceblue">Para Fazer</button>
                 </div>
+                <ul id="lista" class="list-group"></ul>
             </div>
         </div>
     </div>
 
     <script src="script.js"></script>
 </body>
-
 </html>

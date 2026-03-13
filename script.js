@@ -1,15 +1,23 @@
-let textoAlterar = document.getElementById("textoAlterar");
-let btnAlterar = document.getElementById("btnAlterar");
-let btnReset = document.getElementById("btnReset")
+let itemLista = document.getElementById("itemLista")
+let btnAdicionarTarefa = document.getElementById("btnAdicionarTarefa")
+let lista = document.getElementById("lista")
 
-btnAlterar.addEventListener("click", () => {
+btnAdicionarTarefa.addEventListener("click", ()=>{
 
-    textoAlterar.textContent = "MELHOR AGORA?";
+    const itemText = itemLista.value
 
-})
+    if(itemText == ""){
+        alert("insira uma tarefa")
+    }
 
-btnReset.addEventListener("click", () => {
+    if(itemText){
+        const novoItem = document.createElement('li');
+        novoItem.className = 'list-group-item'
+        novoItem.textContent = itemText;
+    
+        lista.appendChild(novoItem);
+        itemLista.value = "";
+    }
 
-    textoAlterar.textContent = "Não gostou deste texto?";
 
 })
